@@ -8,10 +8,10 @@ The company and all the data are made up. Everything stays in your browser. Ther
 
 | Page | Address |
 | --- | --- |
-| App | `https://YOUR-USERNAME.github.io/budget-demo/` |
-| Buggy version | `https://YOUR-USERNAME.github.io/budget-demo/?bugs=1` |
-| Test report | `https://YOUR-USERNAME.github.io/budget-demo/report/` |
-| Test report for the buggy version | `https://YOUR-USERNAME.github.io/budget-demo/report-buggy/` |
+| App | `https://amanda-richwalski.github.io/budget-demo/` |
+| Buggy version | `https://amanda-richwalski.github.io/budget-demo/?bugs=1` |
+| Test report | `https://amanda-richwalski.github.io/budget-demo/report/` |
+| Test report for the buggy version | `https://amanda-richwalski.github.io/budget-demo/report-buggy/` |
 
 Demo sign-in: `demo@example.com` / `budget-demo` (already filled in).
 
@@ -52,7 +52,7 @@ To watch the tests drive the app, run `npx playwright test --ui`.
 git init -b main
 git add .
 git commit -m "Add budget demo"
-git remote add origin https://github.com/YOUR-USERNAME/budget-demo.git
+git remote add origin https://github.com/amanda-richwalski/budget-demo.git
 git push -u origin main
 ```
 
