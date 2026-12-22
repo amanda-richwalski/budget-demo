@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A demo envelope budget with made-up data, tested with Playwright.">
+  <title>Tuckaway budget demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='22' rx='3' fill='%2324439b'/%3E%3Cpath d='M2 8l14 10L30 8' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside id="bug-banner" class="bug-banner" aria-label="Buggy version" hidden>
+    <p><strong>This is the buggy version.</strong> Seven things are broken on purpose. <a href="./">Use the working version</a></p>
+    <details>
+      <summary>Show the seven bugs</summary>
+      <ol id="bug-list"></ol>
+    </details>
+  </aside>
+
+  <main id="sign-in" class="sign-in" hidden>
+    <div class="sign-in-panel">
+      <h1>Tuckaway</h1>
+      <p>A demo budget that sorts a month of money into envelopes. All the data is made up and stays in your browser.</p>
+      <form id="sign-in-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="off" value="demo@example.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="off" value="budget-demo">
+        </div>
+        <p id="sign-in-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <p class="hint">The demo account is filled in for you. Please don’t enter a real password.</p>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="top-inner">
+        <p class="brand">Tuckaway</p>
+        <nav aria-label="Main">
+          <a href="#envelopes">Envelopes</a>
+          <a href="#transactions">Transactions</a>
+        </nav>
+        <button id="sign-out" class="on-dark" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="view-envelopes" aria-labelledby="month-heading">
+        <div class="month">
+          <h1 id="month-heading"></h1>
+          <dl class="totals">
+            <div><dt>Income</dt><dd data-testid="total-income"></dd></div>
+            <div><dt>Spent</dt><dd data-testid="total-spent"></dd></div>
+            <div><dt>Left</dt><dd data-testid="total-left"></dd></div>
+          </dl>
+        </div>
+        <ul id="envelopes" class="envelopes" aria-label="Envelopes"></ul>
+      </section>
+
+      <section id="view-transactions" aria-labelledby="tx-heading" hidden>
+        <div class="tx-head">
+          <h1 id="tx-heading">Transactions</h1>
+          <button id="add" class="primary" type="button">Add transaction</button>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="search">Search by name</label>
+            <input id="search" type="search" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter">Envelope</label>
+            <select id="filter"></select>
+          </div>
+        </div>
+        <p id="count" class="count" role="status"></p>
+        <ul id="tx-list" class="tx-list" aria-label="Transactions"></ul>
+        <p id="empty" class="empty" hidden>Nothing matches. Clear the search or choose another envelope.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer id="footer" class="footer">
+    <p>A fictional app, built to show automated testing with Playwright.</p>
+    <ul>
+      <li><a href="report/">Test report</a></li>
+      <li><a href="report-buggy/">Test report for the buggy version</a></li>
+      <li><a id="mode-link" href="?bugs=1">Try the buggy version</a></li>
+      <li><button id="reset" type="button">Reset demo data</button></li>
+    </ul>
+  </footer>
+
+  <dialog id="tx-dialog" aria-labelledby="tx-dialog-title">
+    <form id="tx-form" novalidate>
+      <h2 id="tx-dialog-title"></h2>
+      <fieldset class="kind">
+        <legend>Type</legend>
+        <label><input type="radio" name="kind" value="expense"> Expense</label>
+        <label><input type="radio" name="kind" value="income"> Income</label>
+      </fieldset>
+      <div class="field">
+        <label for="tx-name">Name</label>
+        <input id="tx-name" autocomplete="off" maxlength="60" aria-describedby="tx-name-error">
+        <p id="tx-name-error" class="error"></p>
+      </div>
+      <div class="field">
+        <label id="tx-amount-label" for="tx-amount">Amount in dollars</label>
+        <input id="tx-amount" inputmode="decimal" autocomplete="off" aria-describedby="tx-amount-error">
+        <p id="tx-amount-error" class="error"></p>
+      </div>
+      <div class="field" id="tx-category-field">
+        <label for="tx-category">Envelope</label>
+        <select id="tx-category"></select>
+      </div>
+      <div class="field">
+        <label for="tx-date">Date</label>
+        <input id="tx-date" type="date" aria-describedby="tx-date-error">
+        <p id="tx-date-error" class="error"></p>
+      </div>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button class="primary" type="submit">Save transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="limit-dialog" aria-labelledby="limit-title">
+    <form id="limit-form" novalidate>
+      <h2 id="limit-title"></h2>
+      <div class="field">
+        <label for="limit">Monthly limit in dollars</label>
+        <input id="limit" inputmode="decimal" autocomplete="off" aria-describedby="limit-error">
+        <p id="limit-error" class="error"></p>
+      </div>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button class="primary" type="submit">Save limit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

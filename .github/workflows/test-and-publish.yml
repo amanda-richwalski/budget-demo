@@ -1,0 +1,52 @@
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test the working version
+        run: npm test
+      - name: Check that the tests catch every planted bug
+        run: npm run test:buggy
+      - name: Put the app and both reports together
+        run: |
+          cp -r app _site
+          cp -r reports/clean _site/report
+          cp -r reports/buggy _site/report-buggy
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Runs only when every test passes, so a broken version is never published.
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,5 @@
+node_modules/
+reports/
+test-results/
+_site/
+.DS_Store

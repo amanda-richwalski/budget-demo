@@ -1,0 +1,17 @@
+{
+  "name": "budget-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo budget app with a Playwright test suite and a buggy mode",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "playwright test",
+    "test:buggy": "node scripts/run-buggy.js",
+    "report": "playwright show-report reports/clean",
+    "report:buggy": "playwright show-report reports/buggy"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}
