@@ -4,15 +4,6 @@ A small demo budget app with a [Playwright](https://playwright.dev) test suite. 
 
 The company and all the data are made up. Everything stays in your browser. There is no server and no real account.
 
-**After publishing, these pages are live:**
-
-| Page | Address |
-| --- | --- |
-| App | `https://amanda-richwalski.github.io/budget-demo/` |
-| Buggy version | `https://amanda-richwalski.github.io/budget-demo/?bugs=1` |
-| Test report | `https://amanda-richwalski.github.io/budget-demo/report/` |
-| Test report for the buggy version | `https://amanda-richwalski.github.io/budget-demo/report-buggy/` |
-
 Demo sign-in: `demo@example.com` / `budget-demo` (already filled in).
 
 ## What the tests cover
@@ -41,24 +32,6 @@ npm run report:buggy    # open the buggy version's report
 `npm run test:buggy` prints a lot of failures. That is the point. It succeeds only if every test tagged `@catches-bug` fails and every other test passes.
 
 To watch the tests drive the app, run `npx playwright test --ui`.
-
-## Publish it for free
-
-1. On GitHub, create a **public** repository named `budget-demo`. Leave it empty.
-2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. In a terminal, go to this folder and run these commands with your own username:
-
-```
-git init -b main
-git add .
-git commit -m "Add budget demo"
-git remote add origin https://github.com/amanda-richwalski/budget-demo.git
-git push -u origin main
-```
-
-4. Open the **Actions** tab to watch the run. When it turns green, the pages above are live.
-
-Every later push to `main` runs the tests again. The site updates only if they all pass.
 
 ## Where things are
 
