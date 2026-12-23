@@ -1,0 +1,51 @@
+name: Story
+description: A new feature, a change to the app, or a piece of testing work
+title: "Story: "
+labels: [story]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: Who wants this, what do they want, and why?
+      placeholder: As a budgeter, I want to filter transactions by date so that I can check one week at a time.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: One result per line that someone can check. Each one should lead to at least one test case.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Sign-in
+        - Envelopes
+        - Transactions
+        - Tests and automation
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: coverage
+    attributes:
+      label: Testing needed
+      options:
+        - label: Desktop
+        - label: Phone size
+        - label: Accessibility (axe scan, keyboard and screen reader)
+        - label: Data is still there after a refresh
+        - label: New or changed Playwright tests
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything out of scope, open questions, designs or links.

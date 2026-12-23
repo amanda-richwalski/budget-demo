@@ -1,0 +1,79 @@
+name: Bug
+description: Something in the app doesn't work as expected
+title: "Bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the open issues first. The buggy version (`?bugs=1`) has seven bugs planted on purpose, so only report what you see in the working version.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: The Left total doesn't change after I delete a transaction.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Sign in with the demo account
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exact numbers or message shown.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical - the app can't be used, or data is lost
+        - High - a main feature is broken with no workaround
+        - Medium - a feature is wrong, but there is a workaround
+        - Low - a cosmetic or minor problem
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sign-in
+        - Envelopes
+        - Transactions
+        - Tests and automation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 143 on Windows 11, or Safari on an iPhone 16
+    validations:
+      required: true
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Accessibility
+      options:
+        - label: This makes the app harder to use with a keyboard, screen reader or other assistive technology
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, a recording, console errors, or a link to the failing test report.
