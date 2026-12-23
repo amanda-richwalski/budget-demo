@@ -151,7 +151,7 @@ function visibleTransactions() {
   return state.transactions
     .filter((t) => !category || t.category === category)
     // BUGGY 4: compares without ignoring upper and lower case.
-    .filter((t) => (BUGGY ? t.name.includes(query) : t.name.includes(query)))
+    .filter((t) => (BUGGY ? t.name.includes(query) : t.name.toLowerCase().includes(query.toLowerCase())))
     .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
 }
 
