@@ -16,6 +16,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      working-version: ${{ steps.working-version.outcome }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,7 +26,17 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Test the working version
+        id: working-version
         run: npm test
+      - name: Keep the report when a test fails
+        if: failure() && steps.working-version.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-test-report
+          path: |
+            reports/clean
+            reports/clean-results.json
+          retention-days: 30
       - name: Check that the tests catch every planted bug
         run: npm run test:buggy
       - name: Put the app and both reports together
@@ -50,3 +62,22 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Runs only when the working version fails on main. The planted bugs never trigger it.
+  file-bug:
+    if: failure() && needs.test.outputs.working-version == 'failure' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: failed-test-report
+          path: failed
+      - name: Open a bug, or comment on the open one
+        run: node scripts/file-bug.js failed/clean-results.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

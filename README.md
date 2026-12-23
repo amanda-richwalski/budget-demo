@@ -37,7 +37,7 @@ To watch the tests drive the app, run `npx playwright test --ui`.
 
 - `app/` is the app: plain HTML, CSS and JavaScript with no build step
 - `tests/` is the test suite, and `tests/fixtures.js` holds the shared page object
-- `scripts/` holds the local web server and the buggy-version check
-- `.github/workflows/` runs the tests and publishes the site
+- `scripts/` holds the local web server, the buggy-version check and the script that files a bug when the tests fail
+- `.github/workflows/` runs the tests, publishes the site when they pass and files a bug when they fail on `main`
 
 The font is Schibsted Grotesk, under the SIL Open Font License (see `app/fonts/LICENSE.txt`).

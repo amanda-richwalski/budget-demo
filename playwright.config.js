@@ -15,7 +15,7 @@ module.exports = defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: folder, open: 'never', title: buggy ? 'Tuckaway, buggy version' : 'Tuckaway, working version' }],
-    ...(buggy ? [['json', { outputFile: 'reports/buggy-results.json' }]] : []),
+    ['json', { outputFile: `${folder}-results.json` }],
   ],
   use: {
     baseURL: 'http://localhost:4173',
